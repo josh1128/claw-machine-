@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elina’s Miffy Pack</title>
+<title>Elina’s Miffy & Mofusand Packs</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#263f34;background-color:#fff8e9;background-image:linear-gradient(90deg,#d8956510 50%,transparent 50%),linear-gradient(#d8956510 50%,transparent 50%);background-size:44px 44px;font:600 16px Arial,sans-serif}
@@ -11,7 +11,7 @@ small{font:bold 11px Arial;letter-spacing:2.4px;text-transform:uppercase}
 h1{font:bold clamp(36px,6svh,64px)/1 Georgia;letter-spacing:-.05em;color:#b33429;margin:10px 0 0}
 button{cursor:pointer;color:inherit;font:inherit;border:none;background:none;padding:0}
 button:focus-visible{outline:3px solid #3376b4;outline-offset:7px}
-#stage{position:relative;width:min(82vw,45svh,390px);min-width:220px;aspect-ratio: .69;container-type:inline-size;filter:drop-shadow(4px 17px 11px #65391f35)}
+#stage{position:relative;width:min(82vw,40svh,390px);min-width:220px;aspect-ratio: .69;container-type:inline-size;filter:drop-shadow(4px 17px 11px #65391f35)}
 #pack,.foil,#prize{position:absolute;inset:0;width:100%;height:100%}
 #pack{touch-action:none;user-select:none;transform:rotate(-3deg);transition:transform .25s;color:#fff6da;-webkit-tap-highlight-color:transparent}
 #pack:hover{transform:rotate(0)}
@@ -52,9 +52,22 @@ dialog::backdrop{background:#1b322caa}
 p{white-space:pre-wrap;font:18px/1.55 Georgia}
 audio{width:100%}
 @media(prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}}
+nav{display:inline-flex;background:#fffaf2;border:1px solid #e6caba;border-radius:30px;padding:4px;margin-top:14px}
+nav button{font-size:14px;border-radius:22px;padding:9px 20px}
+nav [aria-pressed=true]{background:#235740;color:white}
+.cats nav [aria-pressed=true],.cats .primary,.cats .ribbon{background:#ab3455}
+.cats .foil{background:linear-gradient(90deg,#0003,transparent 3%,#fff3 6%,transparent 13%,#fff1 45%,transparent 90%,#fff3 96%,#0003),linear-gradient(145deg,#e88f96,#b43c62)}
+.cats .logo{font:bold 12cqw/1.4 Georgia;letter-spacing:-.7cqw}
+.cats .edition,.cats #strip span{color:#fff6da}
+.cats #prize{background:radial-gradient(circle,#fffaf1,#ffd0dd)}
+.cats #lineup{grid-template-columns:repeat(6,1fr)}
+.cats #lineup span{grid-column:span 2}
+.cats #lineup span:nth-child(4){grid-column:2/span 2}
+.cats #lineup svg{width:76%}
+.cats h1{color:#a33555}
 </style>
 <main>
-<header><small>♥　For Elina, from Josh　♥</small><h1 aria-live="polite">A little surprise</h1></header>
+<header><small>♥　For Elina, from Josh　♥</small><h1 aria-live="polite">A little surprise</h1><nav aria-label="Choose a pack"><button id="miffy">Miffy</button><button id="cats">Mofusand</button></nav></header>
 <div id="stage">
 <div id="prize"><small>✦　Winter collection　✦</small><div id="figure"></div><strong>Red Hat Miffy</strong></div>
 <button id="pack" aria-label="Open Miffy winter pack" aria-describedby="lineup">
@@ -100,15 +113,82 @@ function bunny({hood, coat, skin='#fffaf0', pattern, stripe, up}) {
   </g>
   <g fill="#30241e"><circle cx="38" cy="87" r="2.3"/><circle cx="82" cy="87" r="2.3"/><path d="M55 98l10 7m0-7-10 7"/></g></svg>`;
 }
-$('#lineup').innerHTML = designs.map(d=>'<span>'+bunny(d)+d.name+'</span>').join('');
-$('#figure').innerHTML = bunny(redHat);
+const koala = {name:'Koala', color:'#a59be2'};
+const cats = [
+  {name:'Bear',color:'#edb95b',gray:true},
+  {name:'Bunny',color:'#ffb5ae'},
+  {name:'Fox',color:'#ea9137',gray:true},
+  koala, {name:'Red Panda',color:'#ac6041'}
+];
+function cat({name,color,gray}) {
+  const fur=gray?'#aaa09e':'#f4b55f', stripe=gray?'#645856':'#ae602e';
+  const side = draw => [1,-1].map(s=>`<g transform="translate(60 0) scale(${s} 1)">${draw}</g>`).join('');
+  const ears = {
+    Koala:'<circle cx="40" cy="28" r="18"/><circle cx="42" cy="29" r="12" fill="ivory" stroke="none"/>',
+    Bear:'<circle cx="33" cy="21" r="13"/><circle cx="33" cy="21" r="7" fill="#ffdfbd"/>',
+    Bunny:'<ellipse cx="17" cy="21" rx="11" ry="25"/><ellipse cx="17" cy="21" rx="5" ry="18" fill="ivory" stroke="none"/>'
+  };
+  return `<svg viewBox="0 -7 120 179" aria-hidden="true" stroke="#50383a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="${color}">
+  <ellipse cx="60" cy="163" rx="39" ry="5" fill="#602e3122" stroke="none"/>
+  ${name==='Koala'?`<g transform="rotate(-17 60 120)">
+  <path fill="${fur}" d="M43 134Q35 161 55 164L77 155 84 129Z"/>
+  <path fill="ivory" d="M44 154Q54 158 73 150Q76 166 50 164Z"/>
+  <path d="M36 79Q3 115 29 139Q66 159 102 138L113 130 102 125Q102 94 70 71Z"/>
+  <path fill="${fur}" d="M20 108Q15 83 43 67L69 70Q93 83 95 105Z"/>
+  <path fill="ivory" d="M20 107Q15 88 42 72L34 107Z"/>
+  <path stroke="${stripe}" stroke-width="4" d="M60 86l20-3M66 97l21-3"/>
+  <path fill="${fur}" d="M53 86Q52 64 13 78Q-1 93 18 100Q38 101 45 94"/>
+  <path fill="ivory" d="M16 77Q-2 78 7 98L21 100Z"/>
+  <path stroke="${stripe}" stroke-width="4" d="M27 76l6 14M39 76l4 8"/>
+  </g>`:`<g>
+  ${side('<rect x="2" y="128" width="22" height="34" rx="10" fill="ivory"/>')}
+  <ellipse cx="60" cy="115" rx="37" ry="34"/>
+  <path fill="ivory" d="M31 120Q21 62 60 66Q99 62 89 120Q60 130 31 120Z"/>
+  ${side(`<g transform="rotate(${name==='Bear'?-51:42} 25 87)"><rect x="22" y="78" width="34" height="18" rx="9" fill="ivory"/><circle cx="48" cy="87" r="4" fill="#f9a6a3" stroke="none"/></g>`)}
+  ${name==='Bunny'?side('<path fill="#fa822e" d="M28 105Q53 92 44 141Z"/><path fill="#609852" d="M36 106L24 94 34 97 38 88Z"/>'):''}
+  </g>`}
+  <g transform="${name==='Koala'?'rotate(11 60 48)':name==='Bunny'?'translate(0 9)':''}">
+  ${side(ears[name]||'<path d="M19 23L46 8 42 44Z"/><path fill="ivory" d="M29 24L41 16 38 34Z"/>')}
+  <rect x="14" y="10" width="92" height="76" rx="37"/>
+  <ellipse cx="60" cy="56" rx="39" ry="27" fill="#fffbf1"/>
+  ${side(`<path fill="${fur}" stroke="none" d="M1 31Q35 30 38 57Q18 69 1 31Z"/>
+  <path stroke="${stripe}" stroke-width="3" d="M13 35l-4 8M35 49l-8 2"/>
+  <ellipse cx="17" cy="55" rx="8" ry="8.5" fill="#392b31" stroke="ivory"/>
+  <circle cx="15" cy="52" r="2.3" fill="white" stroke="none"/>
+  <ellipse cx="27" cy="65" rx="6" ry="3" fill="#ffb9ae" stroke="none"/>
+  <circle cx="19" cy="26" r="2" fill="#422f34"/>`)}
+  <path fill="#f49c98" d="M56 61H64L60 65Z"/><path fill="none" d="M60 65v3l-4 3m4-3 4 3"/>
+  <ellipse cx="60" cy="25" rx="${name==='Koala'?10:5}" ry="${name==='Koala'?12:4}" fill="#493942"/>
+  </g></svg>`;
+}
+let isCat=false;
+function selectPack(useCats){
+  isCat=useCats;
+  const draw=isCat?cat:bunny;
+  const label=isCat?'mofusand':'miffy';
+  const edition=isCat?'Animal Friends':'Winter Collection';
+  document.body.classList.toggle('cats',isCat);
+  $('#miffy').setAttribute('aria-pressed',String(!isCat));
+  $('#cats').setAttribute('aria-pressed',String(isCat));
+  $('#pack').setAttribute('aria-label','Open '+label+' pack');
+  $('.logo').textContent=label;
+  $('.edition').textContent=edition;
+  $('#prize small').textContent='✦　'+edition+'　✦';
+  $('#prize strong').textContent=isCat?'Koala Kitty':'Red Hat Miffy';
+  $('#lineup').innerHTML=(isCat?cats:designs).map(d=>'<span>'+draw(d)+d.name+'</span>').join('');
+  $('#figure').innerHTML=isCat?cat(koala):bunny(redHat);
+  if ($('#pack').disabled) setOpen(false);
+}
+$('#cats').onclick=()=>selectPack(true);
+$('#miffy').onclick=()=>selectPack(false);
+selectPack(location.hash==='#mofusand');
 const pack = $('#pack'), stage = $('#stage'), dialog = $('dialog');
 function setOpen(open) {
   stage.classList.toggle('open',open);
   pack.disabled = open;
   $('#rip').hidden = open;
   $('.actions').hidden = !open;
-  $('h1').textContent = open ? 'You got Red Hat!' : 'A little surprise';
+  $('h1').textContent = open ? (isCat?'You got Koala!':'You got Red Hat!') : 'A little surprise';
   $(open?'#read':'#rip').focus({preventScroll:true});
 }
 pack.onclick = $('#rip').onclick = () => setOpen(true);
