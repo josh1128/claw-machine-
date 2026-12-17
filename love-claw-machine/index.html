@@ -1,90 +1,139 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fff2f4" />
-  <meta name="description" content="A little claw machine full of love, made for Elina." />
-  <title>Elina's Love Claw Machine 💗</title>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <div class="background-hearts" aria-hidden="true">♡ ✧ ♡ ✧ ♡</div>
-  <main class="app">
-    <header class="intro">
-      <h1>Elina's <span>Love Arcade</span></h1>
-      <p>One special surprise is waiting for you. Catch a mystery box to open it. 💌</p>
-    </header>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elina’s Miffy Pack</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#263f34;background-color:#fff8e9;background-image:linear-gradient(90deg,#d8956510 50%,transparent 50%),linear-gradient(#d8956510 50%,transparent 50%);background-size:44px 44px;font:600 16px Arial,sans-serif}
+main{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px 0;text-align:center;gap:clamp(14px,2.6svh,30px);background:radial-gradient(ellipse,#fff9ec 15%,transparent 75%);overflow:hidden}
+small{font:bold 11px Arial;letter-spacing:2.4px;text-transform:uppercase}
+h1{font:bold clamp(36px,6svh,64px)/1 Georgia;letter-spacing:-.05em;color:#b33429;margin:10px 0 0}
+button{cursor:pointer;color:inherit;font:inherit;border:none;background:none;padding:0}
+button:focus-visible{outline:3px solid #3376b4;outline-offset:7px}
+#stage{position:relative;width:min(82vw,45svh,390px);min-width:220px;aspect-ratio: .69;container-type:inline-size;filter:drop-shadow(4px 17px 11px #65391f35)}
+#pack,.foil,#prize{position:absolute;inset:0;width:100%;height:100%}
+#pack{touch-action:none;user-select:none;transform:rotate(-3deg);transition:transform .25s;color:#fff6da;-webkit-tap-highlight-color:transparent}
+#pack:hover{transform:rotate(0)}
+.foil{background:linear-gradient(90deg,#0004,transparent 3%,#fff2 6%,transparent 10%,#fff1 42%,transparent 75%,#0002 92%,#fff2 96%,#0004),linear-gradient(125deg,#2d7056,#124c39 55%,#23634b);display:block}
+.foil:before,.bottom{content:"";position:absolute;left:0;width:100%;height:5%;background:repeating-linear-gradient(90deg,#0003,transparent 1%,#fff3 1.45%,transparent 2%),linear-gradient(#fff2,#0002);border-block:1px solid #fff4}
+.foil:before{top:0}
+.bottom{bottom:0}
+#strip{height:10%;z-index:1;transform-origin:left bottom}
+#strip:before{height:50%}
+#strip span{display:flex;position:absolute;bottom:0;width:100%;height:50%;align-items:center;justify-content:center;font:bold 2.6cqw Arial;letter-spacing:.5cqw;gap:3%;color:#ffdf96}
+#strip span:before,#strip span:after{content:"";width:26%;border-bottom:1px dashed}
+#front{clip-path:inset(10% 0 0);padding:16% 6% 0}
+.logo{display:block;font:bold 19cqw/.98 Arial;letter-spacing:-1.4cqw}
+.logo:before,.logo:after{content:"✦";font:8cqw Georgia;color:#f8cb6c;margin:0 5cqw;vertical-align:middle}
+.edition{display:block;font:italic 5cqw Georgia;color:#ffdda1;margin:1cqw auto 4cqw}
+#lineup{display:grid;grid-template-columns:repeat(3,1fr);row-gap:3cqw}
+#lineup span{font:bold 3.1cqw Arial}
+svg{display:block;width:100%;overflow:visible}
+#lineup svg{width:79%;margin:0 auto 1cqw}
+.ribbon{position:absolute;bottom:6%;left:0;width:100%;padding:2.3cqw;background:#b53228;border-block:1px solid #efc881;font:bold 2.9cqw Arial;letter-spacing:.45cqw}
+#prize{background:radial-gradient(circle,#fff8dc,#ffd5ae);border:2cqw solid #fffaf0;border-radius:6cqw;box-shadow:inset 0 0 0 .5cqw #ca903f;padding:7cqw 0;color:#a62b21;visibility:hidden}
+#prize svg{width:58%;margin:3cqw auto}
+#prize strong{font:bold 9cqw Georgia}
+#prize small{font-size:3cqw}
+.open #prize{visibility:visible;animation:rise .95s both}
+.open #strip{animation:tear .55s forwards}
+.open #front{animation:fall .65s .24s forwards}
+.open #pack{pointer-events:none}
+@keyframes tear{to{transform:translate(75%,-240%) rotate(28deg);opacity:0}}
+@keyframes fall{to{transform:translateY(115%) rotate(-12deg);opacity:0}}
+@keyframes rise{0%,25%{transform:scale(.74);opacity:0}70%{transform:translateY(-6%) rotate(4deg)}100%{transform:rotate(2deg)}}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;z-index:1}
+.primary{background:#ba3529;color:white;padding:14px 30px;border-radius:40px;box-shadow:0 4px #83291e}
+.primary:active{transform:translateY(3px);box-shadow:none}
+[hidden]{display:none!important}
+dialog{width:min(90%,480px);border:none;border-radius:24px;padding:28px;background:#fff9ed;color:inherit}
+dialog::backdrop{background:#1b322caa}
+p{white-space:pre-wrap;font:18px/1.55 Georgia}
+audio{width:100%}
+@media(prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+<main>
+<header><small>♥　For Elina, from Josh　♥</small><h1 aria-live="polite">A little surprise</h1></header>
+<div id="stage">
+<div id="prize"><small>✦　Winter collection　✦</small><div id="figure"></div><strong>Red Hat Miffy</strong></div>
+<button id="pack" aria-label="Open Miffy winter pack" aria-describedby="lineup">
+<span class="foil" id="strip"><span>TEAR HERE →</span></span>
+<span class="foil" id="front"><span class="logo">miffy</span><span class="edition">Winter Collection</span>
+<span id="lineup"></span><span class="ribbon">✦　 ONE MYSTERY FIGURE　 ✦</span><span class="bottom"></span></span>
+</button>
+</div>
+<button class="primary" id="rip">Rip the pack　→</button>
+<div class="actions" hidden><button class="primary" id="read">Read my letter ♡</button><button id="again">Open again ↻</button></div>
+</main>
+<dialog><form method="dialog"><button style="float:right">Close ×</button></form><small>For Elina ♥</small><p></p><audio controls preload="none" src="voice-message.m4a" aria-label="Josh’s voice message"></audio></dialog>
+<script>
+const LETTER = "Hi baby,\n\nSorry for making you cry these past couple of days. First for making it seem like I don't miss you and second when you thought I was frustrated. First, i want to let you know that i always miss you, everyday at all times. That is why I made this for you. Also, Its normal to feel those things. I promise you that i will always free up some time after work to facetime you. I love you and I always will. I will do anything for you. I yearn for you. I love every part of you, every single quirks, smile and kisses. You're the best thing to has ever happened to me and I know we'll spend the rest of our lives together. I'm not hopeful, because I know for sure if we're comitted to building the future together then we'll grow old together, travel around the world together and play volleyball and rave until we're 50. I will make sure to give you the reassurance and love that you deserve. When you feel upset or sad, I will cheer you up instead of being cold like I was before. I love you baby and here is to many years together";
+const $ = selector => document.querySelector(selector);
+$('p').textContent = LETTER + '\n\nLove, Josh ♡';
+const redHat = {name:'Red Hat', hood:'#db3027', coat:'#287047'};
+const designs = [
+  {name:'Orange Hat', hood:'#ff6736', coat:'#4255ac', up:true},
+  {name:'Green', coat:'#508041', pattern:'#435391'},
+  {name:'Red', coat:'#d43929', pattern:'#374481', stripe:true},
+  {name:'Melanie', skin:'#995e43', coat:'#ffc343', pattern:'#c46430', stripe:true, up:true},
+  {name:'Orange', coat:'#f57021', pattern:'#22603d'}, redHat
+];
 
-    <div class="layout">
-      <section class="machine-wrap" aria-label="Interactive claw machine">
-        <div class="machine">
-          <div class="machine-header"><span>♡</span> LOVE CLAW <span>♡</span></div>
-          <div class="window" id="window">
-            <div class="sparkles" aria-hidden="true">✦ <span>✧</span> ✦</div>
-            <div class="rail"></div>
-            <div class="claw-assembly" id="claw" style="left:50%;--drop:0px">
-              <div class="cable"></div>
-              <div class="claw-head"><i></i><i></i><i></i></div>
-              <div class="claw-prongs"><span></span><span></span></div>
-            </div>
-            <div class="prize mystery-capsule" style="--x:14%;--y:69%;--delay:0s" data-capsule="0"><div class="toy">🎁</div><span>?</span></div>
-            <div class="prize mystery-capsule" style="--x:28.5%;--y:78%;--delay:-0.6s" data-capsule="1"><div class="toy">🎁</div><span>?</span></div>
-            <div class="prize mystery-capsule" style="--x:43%;--y:67%;--delay:-1.2s" data-capsule="2"><div class="toy">🎁</div><span>?</span></div>
-            <div class="prize mystery-capsule" style="--x:57%;--y:78%;--delay:0s" data-capsule="3"><div class="toy">🎁</div><span>?</span></div>
-            <div class="prize mystery-capsule" style="--x:71.5%;--y:69%;--delay:-0.6s" data-capsule="4"><div class="toy">🎁</div><span>?</span></div>
-            <div class="prize mystery-capsule" style="--x:86%;--y:78%;--delay:-1.2s" data-capsule="5"><div class="toy">🎁</div><span>?</span></div>
-            <div class="window-floor"></div>
-          </div>
-          <div class="machine-panel">
-            <div class="panel-label"><span>✦</span> MYSTERY MODE <span>✦</span></div>
-            <div class="game-controls">
-              <button class="arrow" id="left" aria-label="Move claw left">←</button>
-              <button class="grab" id="grab">GRAB! <span>♡</span></button>
-              <button class="arrow" id="right" aria-label="Move claw right">→</button>
-            </div>
-            <div class="panel-foot"><div class="slot">♥ ♥ ♥</div><div class="chute">PRIZE <span>↓</span></div><div class="coin">♡</div></div>
-          </div>
-          <div class="machine-base"></div>
-        </div>
-        <p class="hint" id="status" role="status" aria-live="polite" hidden></p>
-        <button id="read-again" class="read-again" hidden>💌 Read your letter again</button>
-      </section>
-
-    </div>
-    <footer>made just for you ♡</footer>
-  </main>
-
-  <dialog id="win-dialog" aria-labelledby="win-title">
-    <div class="modal-content letter-modal">
-      <button class="close" id="close-dialog" aria-label="Close letter">×</button>
-      <div id="reveal-stage" class="reveal-stage" aria-label="A special surprise is opening">
-        <div class="reveal-aura" aria-hidden="true">✧ ♡ ✧</div>
-        <div class="envelope" aria-hidden="true">
-          <div class="envelope-letter">♡</div>
-          <div class="envelope-back"></div>
-          <div class="envelope-flap"></div>
-          <div class="envelope-front"></div>
-          <div class="envelope-seal">♥</div>
-        </div>
-        <p class="reveal-message">You caught something from my heart...</p>
-      </div>
-      <div id="letter-reveal" class="letter-reveal" hidden>
-        <p class="modal-top">✧ A LETTER JUST FOR YOU ✧</p>
-        <div class="won-emoji">💌</div>
-        <h2 id="win-title">For Elina, with love</h2>
-        <div class="love-letter" id="love-letter"></div>
-        <div class="voice-card">
-          <div class="voice-card-heading">🎙️ A little message from me ♡</div>
-          <p>Press play to hear my voice.</p>
-          <audio id="voice-message" controls preload="metadata" src="voice-message.m4a" aria-label="Josh's personal voice message to Elina">Your browser does not support audio playback.</audio>
-        </div>
-        <p class="letter-signoff">Love, Josh ♡</p>
-        <button class="play-again" id="play-again">Keep this in your heart ♡</button>
-      </div>
-    </div>
-  </dialog>
-  <div id="confetti" aria-hidden="true"></div>
-</body>
+// Outfit details follow the six figures on the supplied box.
+function bunny({hood, coat, skin='#fffaf0', pattern, stripe, up}) {
+  const outer = hood || skin;
+  return `<svg viewBox="0 0 120 174" aria-hidden="true" stroke="#332722" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="${outer}">
+    <rect x="22" y="150" width="38" height="19" rx="9"/>
+    <rect x="60" y="150" width="38" height="19" rx="9"/>
+    ${[0,1].map(i=>`<g transform="translate(${120*i} 0) scale(${i?-1:1} 1)">
+      <circle cx="${up?11:19}" cy="${up?102:143}" r="9"/>
+      <path fill="${coat}" d="${up?'M43 111L23 99 7 114 27 144':'M41 109Q13 115 10 139L31 145'}"/>
+    </g>`).join('')}
+    <path fill="${coat}" d="M36 104Q22 116 21 158Q60 164 99 158Q98 116 84 104Z"/>
+    ${pattern?[40,60,80].map(x=>`<path stroke="none" fill="${pattern}" d="M${x} 119l-7 15h14Z"/>`).join(''):
+    '<path fill="#dc3528" d="M30 108Q60 129 90 108Z"/><path stroke-width="6" stroke-dasharray=".1 18" d="M51 128h20M51 144h20"/>'}
+    ${stripe?'<path stroke="#fff5dc" fill="none" stroke-width="5" d="M24 146l12-5 12 5 12-5 12 5 12-5 12 5"/>':''}
+    <path d="M29 60C-2 -15 53 -17 56 50H64C67 -17 122 -15 91 60C125 80 110 116 83 116H37C10 116 -5 80 29 60Z"/>
+    ${hood?'<path fill="#fffaf0" stroke="none" d="M60 66C15 48 5 113 39 114H81C115 113 105 48 60 66Z"/>':''}
+  </g>
+  <g fill="#30241e"><circle cx="38" cy="87" r="2.3"/><circle cx="82" cy="87" r="2.3"/><path d="M55 98l10 7m0-7-10 7"/></g></svg>`;
+}
+$('#lineup').innerHTML = designs.map(d=>'<span>'+bunny(d)+d.name+'</span>').join('');
+$('#figure').innerHTML = bunny(redHat);
+const pack = $('#pack'), stage = $('#stage'), dialog = $('dialog');
+function setOpen(open) {
+  stage.classList.toggle('open',open);
+  pack.disabled = open;
+  $('#rip').hidden = open;
+  $('.actions').hidden = !open;
+  $('h1').textContent = open ? 'You got Red Hat!' : 'A little surprise';
+  $(open?'#read':'#rip').focus({preventScroll:true});
+}
+pack.onclick = $('#rip').onclick = () => setOpen(true);
+$('#again').onclick = () => setOpen(false);
+$('#read').onclick = () => dialog.showModal();
+dialog.onclose = () => $('audio').pause();
+let start;
+pack.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  start = e.clientX;
+  pack.setPointerCapture(e.pointerId);
+};
+pack.onpointermove = e => {
+  if (start == null || !e.isPrimary) return;
+  const distance = Math.abs(e.clientX-start)/pack.offsetWidth;
+  $('#strip').style.transform = 'rotate('+(-distance*24)+'deg)';
+  if (distance > .45) {
+    resetStrip();
+    setOpen(true);
+  }
+};
+function resetStrip(){
+  start = null;
+  $('#strip').style.transform = '';
+}
+pack.onlostpointercapture = resetStrip;
+</script>
 </html>
